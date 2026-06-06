@@ -1,0 +1,34 @@
+// common.proto
+syntax = "proto3";
+option java_multiple_files = true;
+option java_package = "com.gcomproject.network.generated";
+
+enum ProtoOrderingType {
+  UNORDERED = 0;
+  CAUSAL = 1;
+}
+
+enum ProtoMulticastType {
+  BASIC = 0;
+  RELIABLE = 1;
+}
+
+message RegistryMember {
+  string username = 1;
+  string ip = 2;
+}
+
+message VectorClockEntry {
+  string client_ip_port = 1;
+  int32 clock_value = 2;
+}
+
+message GroupDataResponse {
+  string group_id = 1;
+  string group_name = 2;
+  string sender_ip_port = 3;
+  ProtoMulticastType multicast_type = 4;
+  ProtoOrderingType ordering_type = 5;
+  repeated RegistryMember existing_members = 6;
+  repeated VectorClockEntry vector_clock = 7;
+}

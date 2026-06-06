@@ -1,0 +1,7 @@
+gcomproject/target
+.idea
+.vscode
+.DS_Store
+*.iml
+dependency-reduced-pom.xml
+.mvn

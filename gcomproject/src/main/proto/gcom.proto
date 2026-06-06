@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+// Generated Java classes
+option java_multiple_files = true;
+option java_package = "com.gcomproject.network.generated";
+
+import "google/protobuf/empty.proto";
+import "common.proto";
+
+
+// The P2P Service running on every client's machine
+service GComCommunication {
+  // Receives a chat message from another client
+  rpc ReceiveMessage (MessageData) returns (google.protobuf.Empty);
+  
+  // Receives a notification that the group topology changed (join/leave/crash)
+  rpc ReceiveMembershipUpdate (MembershipUpdate) returns (google.protobuf.Empty);
+
+  
+  rpc ReceiveGroupInfo (GroupDataResponse) returns (google.protobuf.Empty);
+}
+
+
+
+// The core message structure
+message MessageData {
+  string message_id = 1; // UUID for basic reliable multicast tracking
+  string group_id = 2; // The group this message belongs to
+  string message_content = 3; // The actual chat message content
+  string forwarder_sender_username = 4; // Username of forwarder
+  string forwarder_sender_ip = 5; // IP of forwarder
+  string original_sender_username = 6; // The username of the original sender
+  string original_sender_ip = 7; // The IP of the original sender
+  ProtoOrderingType ordering = 8;
+  ProtoMulticastType multicast = 9; 
+  string timestamp = 10;
+  map<string, int32> vector_clock = 11; // For causal ordering, maps client IDs to their last known message count
+  repeated RegistryMember route_members = 12;
+}
+
+message MembershipUpdate {
+  enum UpdateType {
+    JOIN = 0;
+    LEAVE = 1;
+    CRASH = 2;
+  }
+  
+  UpdateType type = 1;
+  string group_id = 2;
+  string forwarder_sender_username = 3;
+  string forwarder_sender_ip = 4;
+  string original_sender_username = 5;
+  string original_sender_ip = 6;
+  ProtoMulticastType multicast = 7;
+  string timestamp = 8;
+  bool require_state_transfer = 9;
+}

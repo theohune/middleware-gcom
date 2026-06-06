@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+// Generated Java classes
+option java_multiple_files = true;
+option java_package = "com.gcomproject.network.generated";
+
+import "common.proto";
+import "google/protobuf/empty.proto";
+
+// The Centralized Naming Service running on the single server
+service NamingService {
+  // Client asks to create a new group
+  rpc CreateGroup (CreateGroupRequest) returns (CreateGroupResponse);
+  
+  // Client asks to join an existing group and get its state/members
+  rpc JoinFetchGroupData (FetchGroupRequest) returns (GroupDataResponse);
+
+  // Client asks to leave a group
+  rpc LeaveGroup (LeaveGroupRequest) returns (google.protobuf.Empty);
+}
+
+
+
+
+message CreateGroupRequest {
+  string group_name = 1;
+  RegistryMember creator = 2;
+  ProtoMulticastType multicast_type = 3;
+  ProtoOrderingType ordering_type = 4;
+}
+
+message CreateGroupResponse {
+  string group_id = 1; // The generated UUID returned by the server
+}
+
+message FetchGroupRequest {
+  string group_id = 1;
+  // We send our own info so the Naming Service can add us to its master list
+  RegistryMember joining_member = 2; 
+}
+
+
+
+message LeaveGroupRequest {
+  string group_id = 1;
+  RegistryMember leaving_member = 2;
+}
